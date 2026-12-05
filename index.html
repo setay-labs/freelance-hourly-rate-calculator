@@ -1013,6 +1013,66 @@
     .site-footer-links a { color: #94a3b8; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
     .site-footer-links a:hover { color: #38bdf8; }
     /* GUIDE-CSS:END */
+  
+    /* MOBILE-FIX:START */
+    .calc-inputs-col, .calc-results-col, .inputs-column, .results-column, .card, .form-group {
+      min-width: 0;
+    }
+    .appliance-table-wrap, .table-wrapper {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .preset-bar select {
+      min-width: 0;
+      max-width: 100%;
+    }
+    label {
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+    .segmented-btn {
+      min-width: 0;
+      white-space: normal;
+      line-height: 1.2;
+    }
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 96px;
+      }
+      .mobile-quick-dock {
+        gap: 8px;
+        padding: 10px 12px;
+      }
+      .dock-summary {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        font-size: 0.82rem;
+      }
+      .dock-action-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 480px) {
+      body {
+        padding: 12px 10px 96px;
+      }
+      .card {
+        padding: 16px 12px;
+      }
+      .preset-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .preset-bar select,
+      .preset-bar .btn {
+        width: 100%;
+        flex: none;
+      }
+    }
+    /* MOBILE-FIX:END */
   </style>
 </head>
 <body>
@@ -1489,6 +1549,16 @@
   </div>
 </div>
 
+<!-- Mobile Sticky Quick-Status Dock -->
+  <aside class="mobile-quick-dock" id="mobileQuickDock" aria-label="Mobile quick summary">
+    <div class="dock-summary">
+      <span class="dock-item"><strong id="dockHourly">$145 / hr</strong> <small>1099</small></span>
+      <span class="dock-sep">&bull;</span>
+      <span class="dock-item"><strong id="dockDayRate">$1,160</strong> <small>/ day</small></span>
+    </div>
+    <a href="#resultsColumn" class="dock-action-btn" id="dockJumpBtn">Rate Sheet &darr;</a>
+  </aside>
+
 <script>
   (function() {
     "use strict";
@@ -1806,7 +1876,7 @@
 
       // Update Mobile Quick Dock
       if (dockHourly) dockHourly.textContent = formatMoney(Math.ceil(trueHourly), 0) + " / hr";
-      if (dockDayRate) dockDayRate.textContent = formatMoney(Math.ceil(fullDayRate / 5) * 5, 0) + " / day";
+      if (dockDayRate) dockDayRate.textContent = formatMoney(Math.ceil(fullDayRate / 5) * 5, 0);
 
       tierWeekly.textContent = formatMoney(Math.round(weeklyRetainer), 0) + " / wk";
       tierWeeklySub.textContent = "Weekly Retainer (" + billableHrsPerWeek.toFixed(1) + " billable hrs)";
@@ -2147,17 +2217,6 @@
     renderExpenseTable();
   })();
 </script>
-
-
-  <!-- Mobile Sticky Quick-Status Dock -->
-  <aside class="mobile-quick-dock" id="mobileQuickDock" aria-label="Mobile quick summary">
-    <div class="dock-summary">
-      <span class="dock-item"><strong id="dockHourly">$145 / hr</strong> <small>1099</small></span>
-      <span class="dock-sep">&bull;</span>
-      <span class="dock-item"><strong id="dockDayRate">$1,160</strong> <small>/ day</small></span>
-    </div>
-    <a href="#resultsColumn" class="dock-action-btn" id="dockJumpBtn">Rate Sheet &darr;</a>
-  </aside>
 
 </body>
 </html>
